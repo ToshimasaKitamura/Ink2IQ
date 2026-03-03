@@ -1,12 +1,12 @@
 # Ink2IQ
 
-ドキュメントをアップロードするだけで、AIが自動的にクイズを生成するWebアプリケーションです。
+ドキュメントをアップロードするだけで、自動的にクイズを生成するWebアプリケーションです。
 
 ## 機能
 
 - **ドキュメントアップロード**: PDF, DOCX, TXT, MD ファイルに対応
 - **テキスト自動抽出**: アップロードされたドキュメントからテキストを自動抽出
-- **AI クイズ生成**: Claude API を使用して、ドキュメントの内容に基づいたクイズを自動生成
+- **クイズ自動生成**: キーワード抽出アルゴリズムにより、穴埋め問題・○×問題を自動生成
 - **インタラクティブなクイズ UI**: 4択問題と○×問題をサポート
 - **即時フィードバック**: 回答後に正解と解説を表示
 - **スコア表示**: クイズ完了後に成績を表示
@@ -19,23 +19,7 @@
 npm install
 ```
 
-### 2. 環境変数の設定
-
-`.env.example` をコピーして `.env` を作成し、Anthropic API キーを設定します。
-
-```bash
-cp .env.example .env
-```
-
-`.env` ファイルを編集して API キーを設定:
-
-```
-ANTHROPIC_API_KEY=your-api-key-here
-```
-
-API キーは [Anthropic Console](https://console.anthropic.com/) から取得できます。
-
-### 3. 開発サーバーの起動
+### 2. 開発サーバーの起動
 
 ```bash
 npm run dev
@@ -50,11 +34,20 @@ npm run dev
 3. 「クイズを生成する」ボタンをクリック
 4. 生成されたクイズに回答し、スコアを確認
 
+## クイズ生成アルゴリズム
+
+外部 API を使用せず、以下のアルゴリズムでクイズを生成します。
+
+1. **テキスト分割**: 文単位に分割
+2. **キーワード抽出**: カタカナ語・漢字熟語・英単語を正規表現で抽出し、出現頻度でランク付け
+3. **問題生成**:
+   - **穴埋め問題（4択）**: キーワードを含む文から該当語を空欄にし、他のキーワードをダミー選択肢として提示
+   - **○×問題**: 原文をそのまま提示（正）、またはキーワードを別の語に置換して提示（誤）
+
 ## 技術スタック
 
 - [Next.js](https://nextjs.org/) 14 (App Router)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
-- [Claude API](https://docs.anthropic.com/) (Anthropic)
 - [pdf-parse](https://www.npmjs.com/package/pdf-parse) (PDF テキスト抽出)
 - [mammoth](https://www.npmjs.com/package/mammoth) (DOCX テキスト抽出)

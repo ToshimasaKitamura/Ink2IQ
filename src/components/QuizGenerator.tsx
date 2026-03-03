@@ -138,7 +138,7 @@ export default function QuizGenerator({
             {isGenerating ? (
               <>
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                AIがクイズを生成中...
+                クイズを生成中...
               </>
             ) : (
               "クイズを生成する"

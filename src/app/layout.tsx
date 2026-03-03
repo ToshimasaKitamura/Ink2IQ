@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Ink2IQ - ドキュメントから自動クイズ生成",
   description:
-    "ドキュメントをアップロードするだけで、AIが自動的にクイズを生成します。",
+    "ドキュメントをアップロードするだけで、自動的にクイズを生成します。",
 };
 
 export default function RootLayout({
