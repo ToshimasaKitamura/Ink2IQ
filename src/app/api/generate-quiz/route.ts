@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const quiz = generateQuiz(text, questionCount);
+    const quiz = await generateQuiz(text, questionCount);
 
     return NextResponse.json(quiz);
   } catch (error) {

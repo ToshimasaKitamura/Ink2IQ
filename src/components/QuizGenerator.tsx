@@ -53,7 +53,7 @@ export default function QuizGenerator({
           クイズを生成する
         </h2>
         <p className="text-gray-500 text-sm mb-6">
-          ドキュメントからテキストが抽出されました。クイズを生成しましょう。
+          ドキュメントからテキストが抽出されました。AIがクイズを生成します。
         </p>
 
         {/* File info */}
@@ -138,10 +138,10 @@ export default function QuizGenerator({
             {isGenerating ? (
               <>
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                クイズを生成中...
+                AIがクイズを生成中...
               </>
             ) : (
-              "クイズを生成する"
+              "AIでクイズを生成する"
             )}
           </button>
         </div>

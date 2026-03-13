@@ -42,7 +42,7 @@ export default function Home() {
           <span className="text-blue-600">IQ</span>
         </h1>
         <p className="text-gray-500 text-lg">
-          ドキュメントをアップロードして、自動でクイズを生成します
+          ドキュメントをアップロードして、AIが自動でクイズを生成します
         </p>
       </div>
 
@@ -114,7 +114,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="text-center mt-16 text-sm text-gray-400">
-        Powered by Ink2IQ
+        Powered by Ink2IQ &times; Claude AI
       </footer>
     </main>
   );
